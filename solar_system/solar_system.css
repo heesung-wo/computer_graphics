@@ -1,0 +1,25 @@
+/* [1] 전체 페이지 및 3D 캔버스 레이아웃 */
+* { box-sizing: border-box; }
+body { margin: 0; background: #05070d; color: #e6eaf5; font-family: "Malgun Gothic", sans-serif; }
+.app { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; padding: 16px 24px; width: 100%; max-width: 2560px; margin: 0 auto; }
+.stage { position: relative; flex: 1 1 760px; align-self: flex-start; min-width: 0; border: 1px solid #232b40; border-radius: 10px; overflow: hidden; background: #000; }
+canvas { display: block; width: 100%; height: auto; }
+
+
+/* [2] 3D 공간 투영 행성 이름표 */
+.label { position: absolute; transform: translate(-50%, 5px); font-size: 16px; color: #fff; text-shadow: 0 0 5px #000; pointer-events: none; }
+
+
+/* [3] 우측 사용자 제어 패널 및 천체 목록 */
+.panel { flex: 0 0 410px; background: #0e1320; border: 1px solid #232b40; border-radius: 10px; padding: 18px 20px; }
+h1 { font-size: 21px; margin: 0 0 12px; }
+h2 { font-size: 14px; color: #8a93ab; margin: 0; }
+.group { border-top: 1px solid #232b40; padding-top: 10px; margin-top: 10px; }
+.head, .ctrl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.ctrl input, .size input { flex: 1; margin: 0; accent-color: #ffb43a; }
+.ctrl output, .size output { width: 46px; text-align: right; font-size: 13px; color: #8a93ab; }
+.row { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 2px 10px; padding: 3px 0; font-size: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.size { grid-column: 2 / 4; display: flex; align-items: center; gap: 10px; }
+button { font: inherit; font-size: 12px; color: #e6eaf5; background: transparent; border: 1px solid #232b40; border-radius: 5px; padding: 2px 10px; cursor: pointer; }
+button.off { color: #8a93ab; background: #161c2c; text-decoration: line-through; }
